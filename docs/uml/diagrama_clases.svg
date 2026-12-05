@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 760" width="1180" height="760">
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; }
+    </style>
+    <marker id="depArrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#334155" stroke-width="1.8"/>
+    </marker>
+    <marker id="implArrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+      <polygon points="1,1 13,7 1,13" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+    </marker>
+    <marker id="inheritArrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+      <polygon points="1,1 13,7 1,13" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
+    </marker>
+  </defs>
+
+  <rect width="1180" height="760" fill="#f8fafc" rx="12"/>
+  <text x="590" y="38" text-anchor="middle" font-size="20" font-weight="bold" fill="#0f172a">Diagrama de Clases — Roles del Patrón Factory Method (Notificaciones de Biblioteca)</text>
+
+  <!-- CLIENTE: Main -->
+  <g transform="translate(35, 70)">
+    <rect width="265" height="125" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+    <rect width="265" height="44" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="132" y="18" text-anchor="middle" font-size="11" font-style="italic" fill="#5b21b6">«Cliente»</text>
+    <text x="132" y="36" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e1b4b">Main</text>
+    <line x1="0" y1="44" x2="265" y2="44" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="12" y="68" font-size="11.5" fill="#1e293b">+ main(args: String[]): void</text>
+    <text x="12" y="92" font-size="10.5" fill="#64748b">// Usa ServicioNotificacionPrestamo</text>
+    <text x="12" y="108" font-size="10.5" fill="#64748b">// sin conocer productos concretos</text>
+  </g>
+
+  <!-- CREATOR (BASE): ServicioNotificacionPrestamo -->
+  <g transform="translate(390, 65)">
+    <rect width="465" height="165" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.2"/>
+    <rect width="465" height="46" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.2"/>
+    <text x="232" y="18" text-anchor="middle" font-size="11" font-style="italic" fill="#1e40af">«abstract»  «Creator»</text>
+    <text x="232" y="37" text-anchor="middle" font-size="15" font-weight="bold" fill="#172554">ServicioNotificacionPrestamo</text>
+    <line x1="0" y1="46" x2="465" y2="46" stroke="#1d4ed8" stroke-width="1.5"/>
+    <text x="14" y="72" font-size="11.5" font-weight="bold" font-style="italic" fill="#1d4ed8"># crearNotificacion(): NotificacionPrestamo  «Factory Method»</text>
+    <line x1="0" y1="86" x2="465" y2="86" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="14" y="110" font-size="11.5" font-weight="bold" fill="#1e293b">+ notificarVencimientoPrestamo(...): void</text>
+    <text x="14" y="132" font-size="10.5" fill="#64748b">// Flujo estable: invoca crearNotificacion() y opera solo</text>
+    <text x="14" y="148" font-size="10.5" fill="#64748b">// contra la interfaz NotificacionPrestamo</text>
+  </g>
+
+  <!-- CONCRETE CREATOR 1: DespachadorCorreoBiblioteca -->
+  <g transform="translate(320, 315)">
+    <rect width="285" height="125" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
+    <rect width="285" height="44" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+    <text x="142" y="17" text-anchor="middle" font-size="10.5" font-style="italic" fill="#1e40af">«ConcreteCreator 1»</text>
+    <text x="142" y="35" text-anchor="middle" font-size="14" font-weight="bold" fill="#172554">DespachadorCorreoBiblioteca</text>
+    <line x1="0" y1="44" x2="285" y2="44" stroke="#1d4ed8" stroke-width="1.2"/>
+    <text x="12" y="66" font-size="11" fill="#334155">- servidorSmtp: String</text>
+    <line x1="0" y1="78" x2="285" y2="78" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="12" y="102" font-size="11" font-weight="bold" fill="#1d4ed8"># crearNotificacion(): NotificacionPrestamo</text>
+  </g>
+
+  <!-- CONCRETE CREATOR 2: DespachadorSmsBiblioteca -->
+  <g transform="translate(655, 315)">
+    <rect width="285" height="125" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
+    <rect width="285" height="44" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+    <text x="142" y="17" text-anchor="middle" font-size="10.5" font-style="italic" fill="#1e40af">«ConcreteCreator 2»</text>
+    <text x="142" y="35" text-anchor="middle" font-size="14" font-weight="bold" fill="#172554">DespachadorSmsBiblioteca</text>
+    <line x1="0" y1="44" x2="285" y2="44" stroke="#1d4ed8" stroke-width="1.2"/>
+    <text x="12" y="66" font-size="11" fill="#334155">- proveedorPasarela: String</text>
+    <line x1="0" y1="78" x2="285" y2="78" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="12" y="102" font-size="11" font-weight="bold" fill="#1d4ed8"># crearNotificacion(): NotificacionPrestamo</text>
+  </g>
+
+  <!-- PRODUCT (INTERFACE): NotificacionPrestamo -->
+  <g transform="translate(885, 65)">
+    <rect width="265" height="155" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="2.2"/>
+    <rect width="265" height="46" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="2.2"/>
+    <text x="132" y="18" text-anchor="middle" font-size="11" font-style="italic" fill="#115e59">«interface»  «Product»</text>
+    <text x="132" y="37" text-anchor="middle" font-size="15" font-weight="bold" fill="#042f2e">NotificacionPrestamo</text>
+    <line x1="0" y1="46" x2="265" y2="46" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="12" y="70" font-size="11" fill="#1e293b">+ obtenerCanal(): String</text>
+    <text x="12" y="94" font-size="11" fill="#1e293b">+ validarDestino(d: String): boolean</text>
+    <text x="12" y="118" font-size="11" font-weight="bold" fill="#0f766e">+ enviar(d, asunto, msg): void</text>
+  </g>
+
+  <!-- CONCRETE PRODUCT 1: NotificacionCorreoElectronico -->
+  <g transform="translate(310, 540)">
+    <rect width="305" height="145" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+    <rect width="305" height="44" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/>
+    <text x="152" y="17" text-anchor="middle" font-size="10.5" font-style="italic" fill="#0f766e">«ConcreteProduct 1»</text>
+    <text x="152" y="35" text-anchor="middle" font-size="14" font-weight="bold" fill="#134e4a">NotificacionCorreoElectronico</text>
+    <line x1="0" y1="44" x2="305" y2="44" stroke="#0f766e" stroke-width="1.2"/>
+    <text x="12" y="66" font-size="11" fill="#334155">- servidorSmtp: String</text>
+    <text x="12" y="90" font-size="11" fill="#1e293b">+ validarDestino(d): boolean</text>
+    <text x="12" y="112" font-size="11" fill="#0f766e">+ enviar(d, asunto, msg): void</text>
+  </g>
+
+  <!-- CONCRETE PRODUCT 2: NotificacionSms -->
+  <g transform="translate(655, 540)">
+    <rect width="305" height="145" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+    <rect width="305" height="44" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/>
+    <text x="152" y="17" text-anchor="middle" font-size="10.5" font-style="italic" fill="#0f766e">«ConcreteProduct 2»</text>
+    <text x="152" y="35" text-anchor="middle" font-size="14" font-weight="bold" fill="#134e4a">NotificacionSms</text>
+    <line x1="0" y1="44" x2="305" y2="44" stroke="#0f766e" stroke-width="1.2"/>
+    <text x="12" y="66" font-size="11" fill="#334155">- proveedorPasarela: String</text>
+    <text x="12" y="90" font-size="11" fill="#1e293b">+ validarDestino(d): boolean</text>
+    <text x="12" y="112" font-size="11" fill="#0f766e">+ enviar(d, asunto, msg): void</text>
+  </g>
+
+  <!-- RELACIONES -->
+  <!-- Main -> ServicioNotificacionPrestamo -->
+  <line x1="300" y1="132" x2="386" y2="132" stroke="#334155" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#depArrow)"/>
+  <text x="343" y="122" text-anchor="middle" font-size="11" fill="#334155">«usa»</text>
+
+  <!-- ServicioNotificacionPrestamo -> NotificacionPrestamo -->
+  <line x1="855" y1="142" x2="881" y2="142" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#depArrow)"/>
+
+  <!-- Herencia ConcreteCreators -> Creator -->
+  <path d="M 462 315 L 462 272 L 580 272 L 580 234" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#inheritArrow)"/>
+  <path d="M 797 315 L 797 272 L 660 272 L 660 234" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#inheritArrow)"/>
+
+  <!-- Instanciación ConcreteCreator -> ConcreteProduct -->
+  <line x1="462" y1="440" x2="462" y2="536" stroke="#b45309" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#depArrow)"/>
+  <text x="472" y="492" font-size="11" font-weight="bold" fill="#92400e">«instancia»</text>
+
+  <line x1="797" y1="440" x2="797" y2="536" stroke="#b45309" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#depArrow)"/>
+  <text x="807" y="492" font-size="11" font-weight="bold" fill="#92400e">«instancia»</text>
+
+  <!-- Implementación ConcreteProducts -> Product -->
+  <path d="M 615 612 L 1005 612 L 1005 224" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#implArrow)"/>
+  <path d="M 960 645 L 1045 645 L 1045 224" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#implArrow)"/>
+</svg>
